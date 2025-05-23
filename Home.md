@@ -94,3 +94,80 @@ To run the bot:
 3. Set the API base URL in `BASE_URL`.
 4. Run the Python script.
    The bot will remain active, listening and responding to commands with `bot.polling(none_stop=True)`.
+
+---
+
+# GolBot DevLog – Daily Development
+
+
+### March 10 – Project Kickoff and Basic Setup
+
+* Created the repository and initial Python environment.
+* Set up the Telegram bot using the `telebot` library.
+* Implemented the `/start` command with a welcome message and list of supported leagues.
+* Defined the `COMPETICIONES` dictionary with main leagues and their API codes.
+* Configured Madrid timezone with `pytz` for date handling.
+
+---
+
+### March 11 – Added Feature to Show Today’s Matches
+
+* Developed `/partidos [league] hoy` command to fetch matches scheduled for today.
+* Integrated external API using requests with authentication token.
+* Formatted messages including date, teams, and match status.
+* Basic error handling: invalid league and API call failures.
+* Local testing and initial deployment.
+
+---
+
+### March 12 – Extended to Show Next Matchday’s Fixtures
+
+* Added support for `/partidos [league] jornada` to display the next upcoming matchday’s games.
+* Logic to automatically detect the next active matchday based on match statuses.
+* Clear messages when no upcoming matchdays are available.
+* Special validation for Champions League disabling “jornada” option after group stage ended.
+
+---
+
+### March 13 – Implemented `/clasificacion` Command
+
+* Created `/clasificacion [league]` command to show the current league standings table.
+* Parsed classification data from API response.
+* Added emoji system for highlighting positions (medals and numbers).
+* Input validation and error messages if league not found or API failure.
+
+---
+
+### March 14 – Initial Max Scorers Feature
+
+* Basic implementation of `/maximos [league]` showing top five goal scorers.
+* Flexible handling of different JSON fields (`numberOfGoals` vs `goals`).
+* Error messages for no data or invalid league input.
+* Internal logging for JSON structure debugging.
+
+---
+
+### March 15 – Presentation and UX Improvements
+
+* Improved date formatting to `dd/mm/yyyy HH:mm` for better clarity.
+* Added emojis in match formatting to indicate match status (finished, in play, etc).
+* Visual separators between matches to enhance readability.
+* Enriched welcome messages with emojis to make it friendlier.
+
+---
+
+### March 16 – Robustness and Validations
+
+* Added controls to handle incorrectly written commands or missing parameters.
+* Automatic replies guiding users on how to correctly use commands.
+* Refactored functions to avoid code duplication, especially in match retrieval and formatting.
+* Improved HTTP error management and user-facing messages on API failures.
+
+---
+
+### March 17 – Deployment Preparation and Maintenance
+
+* Incorporated `bot.remove_webhook()` and `bot.polling(none_stop=True)` for stability.
+* Final code cleanup and descriptive comments.
+* Initial documentation and usage examples for users.
+* Planned future features: top assistants, automatic notifications, and UI improvements with inline buttons.
